@@ -1,0 +1,26 @@
+name: Ejecutar en cada commit
+
+# Se dispara en cada push (commit)
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Clona el repositorio
+      - name: Checkout del código
+        uses: actions/checkout@v3
+
+      # 2. Mostrar mensaje (prueba simple)
+      - name: Ejecutar comando
+        run: echo "Se ejecutó un commit 🚀"
+
+      # 3. Ejemplo: correr tests (puedes adaptar a Karate)
+      - name: Ejecutar tests
+        run: |
+          echo "Aquí irían tus pruebas"
