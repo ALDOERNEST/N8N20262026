@@ -1,0 +1,40 @@
+name: Run n8n (Demo Académico)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  run-n8n:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Clonar repositorio
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      # 2. Instalar Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      # 3. Instalar n8n
+      - name: Install n8n
+        run: |
+          npm install -g n8n
+
+      # 4. Ejecutar n8n (modo demo)
+      - name: Run n8n
+        run: |
+          echo "Iniciando n8n..."
+          n8n start &
+          sleep 20
+          echo "n8n debería estar corriendo en el puerto 5678"
+
+      # 5. Verificación simple
+      - name: Check n8n process
+        run: |
+          ps aux | grep n8n || true
